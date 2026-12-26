@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#22543d" />
+  <title>CropGuard — Tomato &amp; Potato Disease Identifier</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#scan" data-nav="scan">
+        <strong>CropGuard</strong>
+        <span data-i18n="subtitle">Tomato &amp; Potato Disease Check</span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="status-line" id="status-line">
+          <span id="st-net" class="ok">Online</span> ·
+          <span id="st-local">Local: loading</span> ·
+          <span id="st-cloud">Cloud: checking</span>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+        </div>
+
+        <button id="btn-open-settings" class="text-btn" type="button" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Navigation">
+      <button class="tab active" type="button" data-nav="scan" data-i18n="tab_scan">Diagnose</button>
+      <button class="tab" type="button" data-nav="survey" data-i18n="tab_survey">Field Survey</button>
+      <button class="tab" type="button" data-nav="drone" data-i18n="tab_drone">Drone &amp; Node</button>
+      <button class="tab" type="button" data-nav="guide" data-i18n="tab_guide">Disease Guide</button>
+      <button class="tab" type="button" data-nav="queue">
+        <span data-i18n="tab_queue">Sync Queue</span><span id="queue-badge" class="count-num" hidden>0</span>
+      </button>
+      <button class="tab" type="button" data-nav="history" data-i18n="tab_history">History</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- DIAGNOSE VIEW -->
+    <section id="view-scan" class="view active">
+      <div class="grid-2">
+        <div class="panel">
+          <span class="field-label" data-i18n="mode_heading">Mode</span>
+          <div class="mode-list" role="radiogroup">
+            <label class="mode-option active" data-mode-wrap="auto">
+              <input type="radio" name="mode" value="auto" checked />
+              <div>
+                <strong data-i18n="mode_auto_title">Auto (local first)</strong>
+                <span data-i18n="mode_auto_desc">Checks on device with 0 KB data; suggests cloud if unsure.</span>
+              </div>
+            </label>
+            <label class="mode-option" data-mode-wrap="local">
+              <input type="radio" name="mode" value="local" />
+              <div>
+                <strong data-i18n="mode_local_title">Offline / Local only</strong>
+                <span data-i18n="mode_local_desc">Runs on this device without internet.</span>
+              </div>
+            </label>
+            <label class="mode-option" data-mode-wrap="cloud">
+              <input type="radio" name="mode" value="cloud" />
+              <div>
+                <strong data-i18n="mode_cloud_title">Cloud</strong>
+                <span data-i18n="mode_cloud_desc">Sends compressed photo. Better for field scenes, fruit, and tubers.</span>
+              </div>
+            </label>
+          </div>
+
+          <span class="field-label" data-i18n="photo_heading">Photo</span>
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <div id="drop-empty" class="drop-empty">
+              <p data-i18n="drop_title">Select or drop a leaf, fruit, or tuber photo</p>
+              <small data-i18n="drop_sub">One clear leaf in shade works best for offline mode</small>
+            </div>
+            <img id="preview-img" class="preview-img" alt="Crop photo preview" hidden />
+          </div>
+
+          <input id="input-camera" type="file" accept="image/*" capture="environment" class="sr-only" />
+          <input id="input-file" type="file" accept="image/*" class="sr-only" />
+
+          <div class="btn-row">
+            <button id="btn-camera" type="button" class="btn" data-i18n="btn_camera">Take photo</button>
+            <button id="btn-upload" type="button" class="btn" data-i18n="btn_upload">Choose file</button>
+          </div>
+
+          <button id="btn-analyze" type="button" class="btn btn-primary btn-block" disabled data-i18n="btn_analyze">
+            Check crop
+          </button>
+
+          <p class="hint-line" data-i18n="photo_tip">
+            Tip: hold steady, avoid harsh sun glare, and fill the frame with one leaf or damaged area.
+          </p>
+
+          <div id="offline-prep" class="offline-row">
+            <span id="offline-prep-text" data-i18n="offline_prompt">Save offline model (6.1 MB) for no-signal use.</span>
+            <button id="btn-cache-offline" type="button" class="text-btn" data-i18n="btn_cache_offline">Download for offline</button>
+          </div>
+        </div>
+
+        <div class="panel" id="result-card">
+          <h2 data-i18n="result_heading">Result</h2>
+
+          <div id="result-empty" class="empty-result">
+            <p data-i18n="empty_intro">Upload or take a photo to check for common tomato and potato diseases.</p>
+            <ul>
+              <li data-i18n="covers_tomato"><strong>Tomato:</strong> Late blight, early blight, bacterial spot, septoria leaf spot, leaf mold, target spot, spider mites, TYLCV, mosaic virus, healthy.</li>
+              <li data-i18n="covers_potato"><strong>Potato:</strong> Late blight, early blight, healthy.</li>
+            </ul>
+          </div>
+
+          <div id="result-loading" class="loading-box" hidden>
+            <strong id="loading-title">Checking photo locally...</strong>
+            <p id="loading-sub" style="margin:6px 0 0;font-size:0.84rem;">0 KB sent.</p>
+          </div>
+
+          <div id="result-content" hidden></div>
+        </div>
+      </div>
+
+      <p class="footer-note" data-i18n="disclaimer">
+        Note: This tool gives screening advice only. For severe outbreaks (especially late blight) or before using strong pesticides, confirm with your local agricultural extension officer.
+      </p>
+    </section>
+
+    <!-- FIELD SURVEY VIEW -->
+    <section id="view-survey" class="view">
+      <div class="section-head">
+        <div>
+          <h1 data-i18n="survey_title">Field Survey (Multi-Photo)</h1>
+          <p data-i18n="survey_sub">Based on FAO/IPM scouting: walk a W-pattern, sample lower and upper leaves, and run all photos offline.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Field size & sampling calculator -->
+        <div class="panel">
+          <h2 data-i18n="survey_setup_h">1. Field size &amp; sampling plan</h2>
+
+          <div class="form-row">
+            <div>
+              <label class="field-label" for="sv-size" data-i18n="sv_size_lbl">Field size</label>
+              <input id="sv-size" type="number" min="0.01" max="500" step="0.05" value="1" class="input-plain" />
+            </div>
+            <div>
+              <label class="field-label" for="sv-unit" data-i18n="sv_unit_lbl">Unit</label>
+              <select id="sv-unit" class="input-plain">
+                <option value="ha" data-i18n="unit_ha">Hectare (ha)</option>
+                <option value="timad" data-i18n="unit_timad">Timad (~0.25 ha)</option>
+                <option value="m2" data-i18n="unit_m2">Square meters (m²)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-label" for="sv-purpose" data-i18n="sv_goal_lbl" style="margin-top:10px;">Survey type</label>
+          <select id="sv-purpose" class="input-plain">
+            <option value="standard" data-i18n="sv_goal_std">Standard FAO survey (up to 50 photos/ha)</option>
+            <option value="quick" data-i18n="sv_goal_quick">Quick spot-check (10–20 photos/ha)</option>
+          </select>
+
+          <div id="sv-plan-box" class="plan-box"></div>
+
+          <div class="route-box">
+            <div class="route-label" id="sv-route-title">W-pattern scouting path</div>
+            <svg id="sv-route-svg" viewBox="0 0 320 128" width="100%" aria-label="Field walking route diagram"></svg>
+          </div>
+
+          <h3 class="mini-h" data-i18n="sv_howto_h">How to take each photo</h3>
+          <ol class="howto-list">
+            <li data-i18n="sv_how_1">Skip the outer 3–5 meters (edges catch dust and wind drift).</li>
+            <li data-i18n="sv_how_2">Walk evenly along the route. Check wet, shaded, or low pockets too.</li>
+            <li data-i18n="sv_how_3">At each stop take 1 lower leaf (soil-splash diseases) and 1 mid/upper leaf (blight, virus, mites).</li>
+            <li data-i18n="sv_how_4">Include a leaf underside shot if you see dark blotches or suspect late blight or mites.</li>
+            <li data-i18n="sv_how_5">Hold the leaf in soft shade against a plain background (notebook, cloth, or palm) so offline AI stays accurate.</li>
+          </ol>
+
+          <h3 class="mini-h" data-i18n="sv_ref_h">Reference table (FAO / extension guide)</h3>
+          <table class="plain-table">
+            <thead>
+              <tr>
+                <th data-i18n="tbl_area">Area</th>
+                <th data-i18n="tbl_route">Route</th>
+                <th data-i18n="tbl_stops">Stops</th>
+                <th data-i18n="tbl_photos">Photos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="tbl_small">&lt; 0.25 ha (&lt; 1 timad)</td>
+                <td data-i18n="route_x_short">X-pattern</td>
+                <td>10</td>
+                <td>15–20</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl_half">0.25–0.5 ha (1–2 timad)</td>
+                <td data-i18n="route_w_short">W-pattern</td>
+                <td>15</td>
+                <td>30</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl_one">0.5–1.0 ha (2–4 timad)</td>
+                <td data-i18n="route_w_short">W-pattern</td>
+                <td>25</td>
+                <td>50</td>
+              </tr>
+              <tr>
+                <td data-i18n="tbl_large">&gt; 1.0 ha</td>
+                <td data-i18n="tbl_blocks">1 ha blocks</td>
+                <td>25 / ha</td>
+                <td>50 / ha</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right: Multi-photo upload, batch scan & field report -->
+        <div class="panel">
+          <h2 data-i18n="survey_batch_h">2. Add photos &amp; run survey</h2>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <strong id="sv-progress-text">0 / 50 photos</strong>
+              <span id="sv-progress-note"></span>
+            </div>
+            <div class="bar-bg"><div id="sv-progress-bar" class="bar-fg" style="width:0%"></div></div>
+          </div>
+
+          <input id="sv-input-multi" type="file" accept="image/*" multiple class="sr-only" />
+          <input id="sv-input-cam" type="file" accept="image/*" capture="environment" class="sr-only" />
+
+          <div class="btn-row">
+            <button id="sv-btn-cam" type="button" class="btn" data-i18n="sv_btn_cam">Add stop photo</button>
+            <button id="sv-btn-multi" type="button" class="btn" data-i18n="sv_btn_multi">Add multiple files</button>
+          </div>
+
+          <div class="btn-row">
+            <button id="sv-btn-run" type="button" class="btn btn-primary" disabled data-i18n="sv_btn_run">Analyze all offline</button>
+            <button id="sv-btn-clear" type="button" class="btn" disabled data-i18n="sv_btn_clear">Clear list</button>
+          </div>
+
+          <div id="sv-run-status" class="hint-line" hidden></div>
+
+          <div id="sv-report" hidden></div>
+
+          <div id="sv-thumb-grid" class="sv-thumb-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRONE & ESP32 NODE VIEW -->
+    <section id="view-drone" class="view">
+      <div class="section-head">
+        <div>
+          <h1 data-i18n="drone_title">Drone Canopy Check &amp; ESP32 Node</h1>
+          <p data-i18n="drone_sub">Two-tier scouting for budget FPV drones (like YDJA D73): find stressed zones from above, then walk there for close-up leaf checks.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2 data-i18n="drone_h">1. Aerial / FPV Canopy Check (ExG)</h2>
+          <p class="hint-line" style="margin-top:0;margin-bottom:10px;" data-i18n="drone_note">
+            Splits a top-down snapshot into a 4×3 grid and computes Excess Green (ExG = 2g − r − b) offline to spot yellowing or bare patches. Does not replace close-up leaf diagnosis.
+          </p>
+
+          <input id="dr-input" type="file" accept="image/*" class="sr-only" />
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button id="dr-btn-pick" type="button" class="btn btn-primary" data-i18n="dr_pick">Choose drone snapshot</button>
+            <button id="dr-btn-clear" type="button" class="btn" disabled data-i18n="sv_btn_clear">Clear list</button>
+          </div>
+
+          <canvas id="dr-canvas" class="drone-canvas" hidden></canvas>
+          <div id="dr-result" class="hint-line" style="margin-top:10px;" data-i18n="dr_empty">
+            No snapshot loaded. Fly manually at 3–5 m, save a still frame looking down at crop rows, and load it here.
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="node_h">2. ESP32 Field Node &amp; Blight Risk</h2>
+          <div id="node-box" class="empty-result" data-i18n="node_loading">Loading ESP32 sensor status...</div>
+          <div class="inline-actions" style="margin-top:12px;">
+            <button id="node-btn-refresh" type="button" class="btn" data-i18n="node_refresh">Refresh readings</button>
+            <button id="node-btn-sim" type="button" class="btn" data-i18n="node_sim">Send test reading</button>
+          </div>
+          <p class="hint-line" data-i18n="node_hint">
+            Firmware is included at esp32/automated_farmers_system.ino (posts to /api/telemetry and adjusts irrigation_mode from Smith Period blight risk).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISEASE GUIDE -->
+    <section id="view-guide" class="view">
+      <div class="section-head">
+        <div>
+          <h1 data-i18n="guide_title">Disease Guide</h1>
+          <p data-i18n="guide_sub">Available offline. Compare symptoms and low-cost treatments.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="subtab active" type="button" data-filter="all" data-i18n="filter_all">All</button>
+        <button class="subtab" type="button" data-filter="Tomato" data-i18n="filter_tomato">Tomato</button>
+        <button class="subtab" type="button" data-filter="Potato" data-i18n="filter_potato">Potato</button>
+        <button class="subtab" type="button" data-filter="urgent" data-i18n="filter_urgent">Urgent</button>
+        <button class="subtab" type="button" data-filter="healthy" data-i18n="filter_healthy">Healthy</button>
+      </div>
+
+      <div id="guide-grid" class="guide-table"></div>
+    </section>
+
+    <!-- SYNC QUEUE -->
+    <section id="view-queue" class="view">
+      <div class="section-head">
+        <div>
+          <h1 data-i18n="queue_title">Sync Queue</h1>
+          <p data-i18n="queue_sub">Photos saved while offline. Upload them to Cloud when you have signal.</p>
+        </div>
+        <button id="btn-sync-all" type="button" class="btn btn-cloud" data-i18n="btn_sync_all">Upload all</button>
+      </div>
+
+      <div id="queue-list" class="record-list"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view">
+      <div class="section-head">
+        <div>
+          <h1 data-i18n="history_title">History</h1>
+          <p data-i18n="history_sub">Saved on this device only.</p>
+        </div>
+        <button id="btn-clear-history" type="button" class="btn" data-i18n="btn_clear_history">Clear history</button>
+      </div>
+
+      <div id="history-list" class="record-list"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+
+      <label for="setting-lang" data-i18n="set_lang_label">Language</label>
+      <select id="setting-lang">
+        <option value="en">English</option>
+        <option value="am">አማርኛ (Amharic)</option>
+      </select>
+
+      <label for="setting-engine" data-i18n="set_engine_label">Local engine</label>
+      <select id="setting-engine">
+        <option value="browser" data-i18n="set_engine_browser">On-device browser (works offline)</option>
+        <option value="server" data-i18n="set_engine_server">Local server / kiosk (Wi-Fi)</option>
+      </select>
+
+      <label for="setting-threshold">
+        <span data-i18n="set_thresh_label">Cloud suggestion threshold</span> (<span id="threshold-val">75</span>%)
+      </label>
+      <input id="setting-threshold" type="range" min="50" max="95" step="5" value="75" style="width:100%;" />
+
+      <label for="setting-api-key" data-i18n="set_key_label">Gemini API key (optional, for Cloud)</label>
+      <input id="setting-api-key" type="password" placeholder="AIza..." autocomplete="off" />
+      <p class="note" data-i18n="set_key_note">Stored only in this browser. Leave blank if the server already has GEMINI_API_KEY configured.</p>
+
+      <div class="modal-foot">
+        <button id="btn-close-settings" type="button" class="btn" data-i18n="btn_close">Close</button>
+        <button id="btn-save-settings" type="button" class="btn btn-primary" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/ort/ort.wasm.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

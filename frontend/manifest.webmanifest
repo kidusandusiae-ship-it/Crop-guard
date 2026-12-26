@@ -1,0 +1,17 @@
+{
+  "name": "CropGuard — Tomato & Potato Disease AI",
+  "short_name": "CropGuard",
+  "description": "Offline-first AI crop disease detector for tomato and potato farmers with optional cloud second opinion.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EB",
+  "theme_color": "#1F4E3D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

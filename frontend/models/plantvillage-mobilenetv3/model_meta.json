@@ -1,0 +1,24 @@
+{
+  "model_id": "imaflower/plantvillage-mobilenetv3",
+  "architecture": "MobileNetV3-Small (1.53M params)",
+  "file": "model_single.onnx",
+  "quantized_file": null,
+  "input_name": "input",
+  "output_name": "logits",
+  "resize_shorter": 256,
+  "crop_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "num_classes": 15,
+  "test_accuracy": 0.9977,
+  "size_mb": 6.1,
+  "int8_size_mb": null
+}

@@ -1,0 +1,456 @@
+{
+  "Tomato_Bacterial_spot": {
+    "crop": "Tomato",
+    "name": "Bacterial Spot",
+    "scientific_name": "Xanthomonas perforans / X. vesicatoria",
+    "severity": "high",
+    "is_healthy": false,
+    "urgency": "Act within 2–3 days to slow spread",
+    "summary": "A bacterial infection that spreads quickly in warm, wet weather and damages both leaves and tomato fruit.",
+    "symptoms": [
+      "Small, dark, water-soaked spots on leaves that turn brown or black with yellow halos",
+      "Spots may merge, causing leaves to turn yellow and drop off",
+      "Raised, rough, scabby brown spots on green and ripening tomatoes"
+    ],
+    "organic_treatment": [
+      "Remove and destroy heavily spotted lower leaves (do not compost them)",
+      "Apply copper-based organic fungicide/bactericide early in the morning or evening",
+      "Avoid touching or pruning wet plants, as bacteria spread easily on hands and tools",
+      "Disinfect pruning shears with 10% bleach or rubbing alcohol between plants"
+    ],
+    "chemical_treatment": [
+      "Fixed copper hydroxide or copper oxychloride spray (follow local label dosage)",
+      "Tank-mixing copper with mancozeb may improve control in severe outbreaks (check local regulations)"
+    ],
+    "prevention": [
+      "Use certified disease-free seeds and clean transplants",
+      "Rotate tomatoes away from tomatoes, potatoes, peppers, and eggplants for 2–3 years",
+      "Water at the base of the plant (drip or furrow), never overhead",
+      "Mulch soil to stop rain from splashing bacteria onto leaves"
+    ],
+    "spread_risk": "Rain splash, overhead watering, contaminated seeds, hands, and tools",
+    "when_to_escalate": "If more than 25% of plants show fruit lesions or spots spread rapidly after spray treatments."
+  },
+  "Tomato_Early_blight": {
+    "crop": "Tomato",
+    "name": "Early Blight",
+    "scientific_name": "Alternaria solani",
+    "severity": "moderate",
+    "is_healthy": false,
+    "urgency": "Treat within 3–5 days",
+    "summary": "A common fungal disease that usually starts on older lower leaves and moves upward, weakening the plant.",
+    "symptoms": [
+      "Brown circular spots with concentric rings that look like a target or bullseye",
+      "Yellow halo surrounding the dark brown spots",
+      "Lower leaves turn yellow, dry up, and fall off first",
+      "Dark sunken leathery spots near the stem end of fruits in severe cases"
+    ],
+    "organic_treatment": [
+      "Prune off affected lower leaves to improve airflow and remove fungal spores",
+      "Spray neem oil or potassium bicarbonate solution every 7 days in humid weather",
+      "Apply organic copper fungicide or Bacillus subtilis bio-fungicide",
+      "Add a thick layer of straw or dry grass mulch around the base"
+    ],
+    "chemical_treatment": [
+      "Protectant fungicides containing chlorothalonil or mancozeb every 7–10 days during wet weather",
+      "Rotate with azoxystrobin or difenoconazole if disease persists to prevent resistance"
+    ],
+    "prevention": [
+      "Stake or cage plants to keep foliage off the soil",
+      "Space plants widely so morning dew dries fast",
+      "Remove all dead plant debris after harvest",
+      "Practice a 3-year crop rotation with non-nightshade crops (maize, beans, cabbage)"
+    ],
+    "spread_risk": "Wind, rain splash, warm humid nights, and infected crop debris in soil",
+    "when_to_escalate": "If dark lesions reach the main stem or upper young leaves despite pruning."
+  },
+  "Tomato_Late_blight": {
+    "crop": "Tomato",
+    "name": "Late Blight",
+    "scientific_name": "Phytophthora infestans",
+    "severity": "critical",
+    "is_healthy": false,
+    "urgency": "URGENT — act today (can destroy a field within 1–2 weeks)",
+    "summary": "A fast-moving, destructive water-mold disease that thrives in cool, damp, cloudy weather and can wipe out both tomato and potato crops.",
+    "symptoms": [
+      "Large, irregular pale-green to dark water-soaked patches on leaves",
+      "White fuzzy mold visible on the underside of leaves in morning dew or humidity",
+      "Blackish-brown greasy lesions spreading rapidly on stems and petioles",
+      "Firm, dark, greasy brown blotches on green tomatoes"
+    ],
+    "organic_treatment": [
+      "Immediately pull up, bag, and burn or bury deeply the worst infected plants (do not leave near the field)",
+      "Protect nearby healthy plants right away with copper-based fungicide before rain",
+      "Alert neighboring tomato and potato farmers — spores blow miles on the wind"
+    ],
+    "chemical_treatment": [
+      "Apply systemic/translaminar fungicides such as metalaxyl-M + mancozeb, cymoxanil + mancozeb, or dimethomorph immediately",
+      "Follow with protectant sprays (mancozeb or chlorothalonil) on a 5–7 day schedule during cool, wet spells",
+      "Always wear protective gloves and mask and obey pre-harvest intervals"
+    ],
+    "prevention": [
+      "Plant late-blight-resistant tomato varieties when available locally",
+      "Ensure strong airflow and avoid planting tomatoes right next to potatoes",
+      "Apply preventive copper or protectant spray ahead of prolonged rainy forecasts",
+      "Destroy volunteer potato and tomato sprouts"
+    ],
+    "spread_risk": "Windborne spores over long distances, cool rain, fog, and heavy dew",
+    "when_to_escalate": "Always notify your local agricultural extension office immediately for a confirmed late blight outbreak."
+  },
+  "Tomato_Leaf_Mold": {
+    "crop": "Tomato",
+    "name": "Leaf Mold",
+    "scientific_name": "Passalora fulva (formerly Fulvia fulva)",
+    "severity": "moderate",
+    "is_healthy": false,
+    "urgency": "Improve ventilation and treat within 3–5 days",
+    "summary": "A fungal disease favored by high humidity (above 85%), especially common in greenhouses, shade houses, or densely planted fields.",
+    "symptoms": [
+      "Pale green or yellowish blotches on the upper surface of older leaves",
+      "Olive-green to grayish-purple velvety mold growth directly underneath those spots",
+      "Leaves curl, turn brown, and wither prematurely"
+    ],
+    "organic_treatment": [
+      "Lower humidity immediately: open greenhouse vents, prune suckers, and space plants",
+      "Remove and discard infected lower leaves carefully",
+      "Apply potassium bicarbonate, sulfur, or copper-based organic spray (test on one leaf first)"
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil, mancozeb, or difenoconazole fungicides when cultural steps are not enough",
+      "Ensure thorough spray coverage on the undersides of leaves"
+    ],
+    "prevention": [
+      "Choose leaf-mold-resistant varieties for tunnel or greenhouse growing",
+      "Water only in the early morning so leaves dry before nightfall",
+      "Sanitize greenhouse frames and twine between seasons"
+    ],
+    "spread_risk": "Air currents, high humidity, splashing water, and clothing brushing leaves",
+    "when_to_escalate": "If mold spreads into the top canopy or blossoms begin dropping."
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "crop": "Tomato",
+    "name": "Septoria Leaf Spot",
+    "scientific_name": "Septoria lycopersici",
+    "severity": "high",
+    "is_healthy": false,
+    "urgency": "Act within 2–4 days to protect remaining leaves",
+    "summary": "A very common fungal leaf spot that rarely harms fruit directly, but strips plants of leaves and exposes tomatoes to sunscald.",
+    "symptoms": [
+      "Numerous tiny circular spots (1–3 mm) with dark brown borders and light gray or tan centers",
+      "Tiny black pinhead dots (fungal fruiting bodies) often visible in the center of older spots",
+      "Starts on bottom leaves and moves rapidly upward, turning whole leaves yellow then brown"
+    ],
+    "organic_treatment": [
+      "Remove all infected lower leaves right away and dispose away from the field",
+      "Mulch heavily beneath plants so soil spores cannot splash back up",
+      "Spray copper fungicide or bio-fungicide every 7 days after rain"
+    ],
+    "chemical_treatment": [
+      "Chlorothalonil or mancozeb applied every 7–10 days during warm, wet weather",
+      "Azoxystrobin can be rotated in for persistent infections"
+    ],
+    "prevention": [
+      "Rotate crops for at least 2–3 years and clear nightshade weeds (like black nightshade)",
+      "Avoid working in the field when leaves are wet",
+      "Use drip irrigation instead of overhead watering"
+    ],
+    "spread_risk": "Rain splash, wet tools/hands, and infected plant debris left in soil",
+    "when_to_escalate": "If defoliation passes 30% of the canopy while fruits are still forming."
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "crop": "Tomato",
+    "name": "Two-Spotted Spider Mite",
+    "scientific_name": "Tetranychus urticae",
+    "severity": "moderate",
+    "is_healthy": false,
+    "urgency": "Treat within 2–3 days — populations double quickly in hot dry weather",
+    "summary": "Microscopic sap-sucking pests (not a fungus) that thrive in hot, dusty, dry conditions and weaken tomato plants rapidly.",
+    "symptoms": [
+      "Fine yellow or white stippling (tiny speckles) across the top of leaves",
+      "Leaves take on a bronzed, dusty, dry appearance and curl",
+      "Delicate silky webbing on the undersides of leaves and between stems",
+      "Tiny moving specks visible under a leaf with a magnifying lens or against white paper"
+    ],
+    "organic_treatment": [
+      "Blast the undersides of leaves firmly with clean water early in the morning to knock mites off",
+      "Spray insecticidal soap or diluted neem oil thoroughly onto leaf undersides every 5–7 days",
+      "Reduce dust around field edges by watering pathways or planting border strips",
+      "Encourage natural predators like ladybugs and predatory mites (avoid broad-spectrum insecticides)"
+    ],
+    "chemical_treatment": [
+      "Targeted miticides such as abamectin or spiromesifen (avoid pyrethroids, which kill predators and make mites worse)",
+      "Alternate active ingredients to slow mite resistance"
+    ],
+    "prevention": [
+      "Keep plants well watered during drought — stressed plants attract more mites",
+      "Inspect leaf undersides weekly during hot dry spells",
+      "Remove heavily infested weeds along field borders"
+    ],
+    "spread_risk": "Wind currents, dry dusty air, clothing, and infested tools",
+    "when_to_escalate": "If webbing spreads over growing tips or leaf drop threatens developing fruit."
+  },
+  "Tomato__Target_Spot": {
+    "crop": "Tomato",
+    "name": "Target Spot",
+    "scientific_name": "Corynespora cassiicola",
+    "severity": "moderate",
+    "is_healthy": false,
+    "urgency": "Treat within 3–5 days",
+    "summary": "A fungal disease of warm, humid regions that causes dark ringed lesions on leaves, stems, and tomato fruit.",
+    "symptoms": [
+      "Small pinpoint brown spots that expand into dark circular rings resembling a target",
+      "Unlike early blight, lesions often appear with less yellowing and can hit fruit directly",
+      "Sunken, dark crater-like spots on green or ripe tomatoes"
+    ],
+    "organic_treatment": [
+      "Prune out infected foliage and thin dense canopies to speed leaf drying",
+      "Apply copper-based fungicide or Bacillus-based biological sprays",
+      "Avoid overhead irrigation and keep weeds down around rows"
+    ],
+    "chemical_treatment": [
+      "Protectant fungicides (chlorothalonil, mancozeb) or targeted products (azoxystrobin, pyraclostrobin, fluxapyroxad)",
+      "Rotate fungicide groups each spray"
+    ],
+    "prevention": [
+      "Remove old crop residue immediately after final harvest",
+      "Space rows generously for airflow in humid seasons",
+      "Rotate away from tomatoes, soybeans, and cucumbers"
+    ],
+    "spread_risk": "Warm rain, high humidity, wind, and infected residue",
+    "when_to_escalate": "If fruit cratering begins or spots spread into mid- and upper-canopy leaves."
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "crop": "Tomato",
+    "name": "Tomato Yellow Leaf Curl Virus (TYLCV)",
+    "scientific_name": "Begomovirus (transmitted by whiteflies)",
+    "severity": "critical",
+    "is_healthy": false,
+    "urgency": "Act immediately to stop whiteflies from infecting the whole field",
+    "summary": "A serious viral disease carried by tiny whiteflies. Infected plants cannot be cured, so protection focuses on stopping whiteflies and removing infected plants early.",
+    "symptoms": [
+      "New young leaves curl strongly upward into small cup shapes",
+      "Leaf edges turn bright yellow while veins remain pale green",
+      "Severe stunting — plant stops growing tall and turns bushy",
+      "Flowers drop off, leading to very little or no fruit set"
+    ],
+    "organic_treatment": [
+      "There is NO cure for a virus inside the plant — gently bag and remove infected plants so whiteflies cannot feed and spread it",
+      "Hang yellow sticky traps around rows to monitor and reduce adult whiteflies",
+      "Spray insecticidal soap or neem oil on nearby healthy plants to deter whiteflies",
+      "Use fine insect netting (50-mesh) over nursery seedlings"
+    ],
+    "chemical_treatment": [
+      "Chemical sprays cannot cure the virus itself, only manage the whitefly vector",
+      "If whitefly pressure is high, use selective products (imidacloprid, thiamethoxam, or pyriproxyfen) carefully per label — avoid spraying when bees are active"
+    ],
+    "prevention": [
+      "Plant TYLCV-resistant tomato varieties — the most reliable long-term defense",
+      "Raise seedlings inside screened insect-proof nurseries",
+      "Keep fields free of weeds that shelter whiteflies",
+      "Plant a 2–4 week tomato-free break between cropping cycles"
+    ],
+    "spread_risk": "Tiny whiteflies (Bemisia tabaci) — NOT spread by touch, tools, or seeds",
+    "when_to_escalate": "If more than 10% of young plants show curling and stunting within the first month."
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "crop": "Tomato",
+    "name": "Tomato Mosaic Virus (ToMV)",
+    "scientific_name": "Tobamovirus (Tomato mosaic virus)",
+    "severity": "high",
+    "is_healthy": false,
+    "urgency": "Isolate infected plants immediately to avoid hand-to-plant spread",
+    "summary": "A very contagious viral disease that spreads mainly by touch, tools, and clothing. Infected plants cannot be cured, so strict hygiene is essential.",
+    "symptoms": [
+      "Mottled light-green and dark-green mosaic pattern on leaves",
+      "Leaves may become narrow, twisted, or fern-like",
+      "Stunted plant growth and uneven blotchy ripening on fruit",
+      "Sometimes brown internal streaks inside fruits"
+    ],
+    "organic_treatment": [
+      "Carefully pull out and burn or bury infected plants (there is no cure)",
+      "Wash hands thoroughly with soap and milk/detergent BEFORE handling healthy plants",
+      "Soak knives and pruning tools in 20% non-fat powdered milk solution or 10% bleach for 5 minutes between rows",
+      "Do not handle tomato plants after touching tobacco products (related viruses carry on skin)"
+    ],
+    "chemical_treatment": [
+      "No chemical spray or fungicide can cure plant viruses",
+      "Do not waste money on fungicides for viral symptoms — focus on sanitation and resistant varieties"
+    ],
+    "prevention": [
+      "Buy certified virus-free seeds and ToMV-resistant cultivars",
+      "Sanitize greenhouse benches, stakes, and trays before every season",
+      "Avoid rotating directly after peppers or tobacco"
+    ],
+    "spread_risk": "Extremely contagious by hands, pruning tools, clothing, and contaminated seed",
+    "when_to_escalate": "If symptoms appear across multiple rows or shortly after transplanting."
+  },
+  "Tomato_healthy": {
+    "crop": "Tomato",
+    "name": "Healthy Tomato Leaf",
+    "scientific_name": "No pathogen detected",
+    "severity": "healthy",
+    "is_healthy": true,
+    "urgency": "No treatment needed — keep up good care",
+    "summary": "This leaf looks healthy with even green color and no clear signs of blight, spots, mites, or viral curling.",
+    "symptoms": [
+      "Uniform green leaf color without dark rings or water-soaked blotches",
+      "No velvety mold underneath or sticky webbing",
+      "Leaves hold their natural shape without severe upward curling"
+    ],
+    "organic_treatment": [
+      "No treatment required — continue regular watering at the base",
+      "Maintain organic mulch to conserve moisture and block soil splash"
+    ],
+    "chemical_treatment": [
+      "Do not spray unnecessary fungicides or insecticides — save money and protect beneficial insects"
+    ],
+    "prevention": [
+      "Inspect lower leaves once a week, especially after rainy or cool misty mornings",
+      "Ensure good plant spacing and steady watering",
+      "Watch for early warning signs of Late Blight if neighbors report it"
+    ],
+    "spread_risk": "None — healthy foliage",
+    "when_to_escalate": "Re-scan if you notice new spots, yellowing, curling, or insects."
+  },
+  "Potato___Early_blight": {
+    "crop": "Potato",
+    "name": "Potato Early Blight",
+    "scientific_name": "Alternaria solani",
+    "severity": "moderate",
+    "is_healthy": false,
+    "urgency": "Treat within 3–5 days",
+    "summary": "A common fungal disease affecting older potato leaves first, reducing tuber size if it spreads unchecked.",
+    "symptoms": [
+      "Dark brown to black spots with concentric bullseye rings",
+      "Often bordered by yellowing tissue on older lower leaves",
+      "Affected leaves dry out, turn brittle, and drop early",
+      "Can cause dark, sunken, dry rot spots on stored potato tubers"
+    ],
+    "organic_treatment": [
+      "Remove badly affected lower leaves before spores spread upward",
+      "Apply copper-based organic fungicide or neem oil in humid conditions",
+      "Keep plants well nourished (balanced nitrogen and potassium reduce susceptibility)"
+    ],
+    "chemical_treatment": [
+      "Protectant sprays such as mancozeb or chlorothalonil every 7–10 days during warm wet weather",
+      "Rotate with azoxystrobin or boscalid if pressure is heavy"
+    ],
+    "prevention": [
+      "Hill soil properly over developing tubers to shield them from spores",
+      "Rotate potatoes out of the same plot for 3 years",
+      "Allow tubers to cure with dry skin before storage and avoid bruising at harvest"
+    ],
+    "spread_risk": "Wind, rain splash, stressed older foliage, and crop residue",
+    "when_to_escalate": "If spots move quickly into the top half of the canopy before flowering completes."
+  },
+  "Potato___Late_blight": {
+    "crop": "Potato",
+    "name": "Potato Late Blight",
+    "scientific_name": "Phytophthora infestans",
+    "severity": "critical",
+    "is_healthy": false,
+    "urgency": "URGENT — act today (can destroy tubers and foliage rapidly)",
+    "summary": "The most destructive potato disease worldwide. In cool, wet weather, it spreads quickly through leaves and washes into soil to rot tubers.",
+    "symptoms": [
+      "Irregular dark green to black water-soaked blotches starting at leaf tips or edges",
+      "Delicate white downy mold ring on the underside of leaves during cool damp mornings",
+      "Rapid blackening and rotting of stems with a noticeable foul odor in severe outbreaks",
+      "Reddish-brown firm rot just beneath the skin of infected tubers"
+    ],
+    "organic_treatment": [
+      "Destroy heavily infected patches immediately (cut and remove/bury infected haulms away from the field)",
+      "Apply protective copper fungicide immediately to healthy plants before rain",
+      "If most foliage is dead, cut tops down and wait 10–14 days before digging tubers so soil spores do not infect the harvest",
+      "Warn nearby potato and tomato farmers immediately"
+    ],
+    "chemical_treatment": [
+      "Spray systemic/translaminar fungicide right away: metalaxyl-M + mancozeb, cymoxanil + mancozeb, or dimethomorph",
+      "Continue protectant coverage (mancozeb/chlorothalonil) every 5–7 days in cool wet weather",
+      "Follow safety gear guidelines and pre-harvest wait times"
+    ],
+    "prevention": [
+      "Plant certified clean seed potatoes — never save tubers from blighted fields",
+      "Hill soil high around rows so spores washing off leaves cannot reach tubers",
+      "Choose late-blight-resistant potato varieties",
+      "Eliminate cull piles and volunteer potato plants"
+    ],
+    "spread_risk": "Windborne spores over kilometers, cool rain, fog, and infected seed tubers",
+    "when_to_escalate": "Contact your local agricultural extension service immediately to track regional late blight alerts."
+  },
+  "Potato___healthy": {
+    "crop": "Potato",
+    "name": "Healthy Potato Leaf",
+    "scientific_name": "No pathogen detected",
+    "severity": "healthy",
+    "is_healthy": true,
+    "urgency": "No treatment needed — keep monitoring",
+    "summary": "This potato leaf appears healthy and vigorous with no visible signs of early or late blight.",
+    "symptoms": [
+      "Rich green leaves free of dark water-soaked patches or target-like rings",
+      "No white fuzzy growth underneath leaf edges",
+      "Firm upright stems"
+    ],
+    "organic_treatment": [
+      "No treatment needed — maintain proper soil hilling to protect growing tubers",
+      "Keep watering steady during tuber formation"
+    ],
+    "chemical_treatment": [
+      "No chemical spray required unless cool wet weather forecasts trigger preventive blight protection"
+    ],
+    "prevention": [
+      "Check lower leaves and leaf undersides after cool rains or morning fog",
+      "Use clean certified seed tubers next season and rotate fields for 3 years"
+    ],
+    "spread_risk": "None — healthy foliage",
+    "when_to_escalate": "Re-scan immediately if dark soggy patches appear during damp weather."
+  },
+  "Pepper__bell___Bacterial_spot": {
+    "crop": "Bell Pepper (Out of Scope)",
+    "name": "Bell Pepper — Bacterial Spot",
+    "scientific_name": "Xanthomonas euvesicatoria",
+    "severity": "high",
+    "is_healthy": false,
+    "urgency": "Note: this model detected a pepper leaf, not tomato or potato",
+    "summary": "Our offline model recognized this leaf as Bell Pepper with possible Bacterial Spot. If this is actually a tomato or potato photo, try Cloud AI for a second opinion.",
+    "symptoms": [
+      "Small water-soaked spots that turn dark brown with pale centers",
+      "Yellowing and premature leaf drop"
+    ],
+    "organic_treatment": [
+      "Remove heavily infected leaves and avoid working while foliage is wet",
+      "Apply copper-based spray and disinfect tools"
+    ],
+    "chemical_treatment": [
+      "Fixed copper bactericide according to local agricultural guidance"
+    ],
+    "prevention": [
+      "Use certified disease-free seed and 2–3 year rotation",
+      "Avoid overhead watering"
+    ],
+    "spread_risk": "Rain splash, wet foliage, contaminated seed",
+    "when_to_escalate": "If this photo is actually tomato or potato, send it to Cloud AI for a more accurate check."
+  },
+  "Pepper__bell___healthy": {
+    "crop": "Bell Pepper (Out of Scope)",
+    "name": "Healthy Bell Pepper Leaf",
+    "scientific_name": "No pathogen detected",
+    "severity": "healthy",
+    "is_healthy": true,
+    "urgency": "Note: this model detected a pepper leaf, not tomato or potato",
+    "summary": "Our offline model classified this as a healthy Bell Pepper leaf. If you uploaded a tomato or potato leaf, try Cloud AI for a second opinion.",
+    "symptoms": [
+      "Clean, even green leaf surface with no obvious lesions"
+    ],
+    "organic_treatment": [
+      "No treatment needed"
+    ],
+    "chemical_treatment": [
+      "No spray needed"
+    ],
+    "prevention": [
+      "Monitor weekly for spots or pests"
+    ],
+    "spread_risk": "None",
+    "when_to_escalate": "Retake a closer photo of a tomato or potato leaf, or use Cloud AI."
+  }
+}
